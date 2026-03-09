@@ -1,0 +1,30 @@
+﻿[
+  {
+    "Id": "0192ee27-416b-7611-82ad-23d12e9a4d5e",
+    "NameGame": "Catan",
+    "Publisher": "Kosmos",
+    "YearOfManufacture": "1995",
+    "ItDeleted": false
+  },
+  {
+    "Id": "0192ee27-416b-7611-82ad-53d12e9a4d5e",
+    "NameGame": "Ticket to Ride",
+    "Publisher": "Days of Wonder",
+    "YearOfManufacture": "2004",
+    "ItDeleted": false
+  },
+  {
+    "Id": "0192ee27-416b-7611-82ad-83d12e9a4d5e",
+    "NameGame": "Carcassonne",
+    "Publisher": "Hans im Glück",
+    "YearOfManufacture": "2000",
+    "ItDeleted": false
+  },
+  {
+    "Id": "0192ee27-416b-7611-82ad-b3d12e9a4d5e",
+    "NameGame": "Wingspan",
+    "Publisher": "Stonemaier Games",
+    "YearOfManufacture": "2019",
+    "ItDeleted": true
+  }
+]

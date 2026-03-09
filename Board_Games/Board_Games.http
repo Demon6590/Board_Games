@@ -1,0 +1,83 @@
+
+@version = v1
+
+@url = http://localhost:5263/api/{{version}}/boardgames
+
+### 0. Получить все активные игры (200 OK)
+GET {{url}}/
+
+### 1. Получить игру по ID - Catan (200 OK)
+GET {{url}}/0192ee27-416b-7611-82ad-23d12e9a4d5e
+
+### 2. Получить удалённую игру - Wingspan (410 Gone)
+GET {{url}}/0192ee27-416b-7611-82ad-b3d12e9a4d5e
+
+### 3. Получить несуществующую игру (404 Not Found)
+GET {{url}}/00000000-0000-0000-0000-000000000000
+
+### 4. Создать новую игру (201 Created)
+POST {{url}}/Post
+Content-Type: application/json
+
+{
+  "Id": "0192ee27-416b-7611-82ad-93d12e9a4d5e",
+  "NameGame": "7 Wonders",
+  "Publisher": "Asmodee",
+  "YearOfManufacture": "2010",
+  "ItDeleted": false
+}
+
+### 5. Soft-delete Catan (200 OK)
+DELETE {{url}}/delete/0192ee27-416b-7611-82ad-23d12e9a4d5e
+
+### 6. Получить удалённый Catan (410 Gone)
+GET {{url}}/0192ee27-416b-7611-82ad-b3d12e9a4d5e
+
+### 7. DELETE несуществующей (404 Not Found)
+DELETE {{url}}/delete/00000000-0000-0000-0000-000000000000
+
+### 8. DELETE уже удалённой (410 Gone)
+DELETE {{url}}/delete/0192ee27-416b-7611-82ad-b3d12e9a4d5e
+
+### 9. После всех DELETE - пустой список (204 No Content)
+GET {{url}}/
+
+### 10. POST с лишними полями (должен работать - 201 Created)
+POST {{url}}/Post
+Content-Type: application/json
+
+{
+  "Id": "0192ee27-416b-7611-82ad-a3d12e9a4d5e",
+  "NameGame": "Extra Fields Game",
+  "Publisher": "Test Publisher",
+  "YearOfManufacture": "2020",
+  "ItDeleted": false,
+  "ExtraField": "should be ignored"
+}
+
+### 11. POST без обязательных полей (400 BadRequest)
+POST {{url}}/Post
+Content-Type: application/json
+
+{
+  "Id": "0192ee27-416b-7611-82ad-93d12e9a4d5e"
+}
+
+### 12. POST с null NameGame (400 BadRequest - Required)
+POST {{url}}/Post
+Content-Type: application/json
+
+{
+  "Id": "0192ee27-416b-7611-82ad-93d12e9a4d5e",
+  "NameGame": null,
+  "Publisher": "Test Publisher",
+  "YearOfManufacture": "2020",
+  "ItDeleted": false
+}
+
+
+### 13. GET с не-GUID параметром (400 BadRequest)
+GET {{url}}/invalid-guid
+
+### 14. DELETE с не-GUID параметром (400 BadRequest)
+DELETE {{url}}/delete/invalid-guid
